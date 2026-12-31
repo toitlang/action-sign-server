@@ -59,7 +59,11 @@ runs:
         INPUT_PATH: ${{ inputs.path }}
       shell: bash
       run: |
-        IFS=$'\n' read -r -a paths <<< "$INPUT_PATH"
+        # One path per line. The bash of macOS doesn't have 'mapfile'.
+        paths=()
+        while IFS= read -r line; do
+          paths+=("$line")
+        done <<< "$INPUT_PATH"
 
         function sign_file() {
           local path="$1"

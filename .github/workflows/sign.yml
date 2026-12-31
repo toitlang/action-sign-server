@@ -63,6 +63,11 @@ jobs:
           # Test with absolute path.
           path: ${{ github.workspace }}/single/main.exe
 
+      - name: Check that the executables are signed
+        shell: bash
+        run: |
+          python3 tests/check-signed.py single/main.exe
+
       - name: Upload signed executable
         uses: actions/upload-artifact@v7
         with:
@@ -102,6 +107,11 @@ jobs:
             ${{ github.workspace }}/multi/sub2/main.exe
             multi/sub3/main with space.exe
 
+      - name: Check that the executables are signed
+        shell: bash
+        run: |
+          python3 tests/check-signed.py multi/*/*.exe
+
       - name: Upload signed executables
         uses: actions/upload-artifact@v7
         with:
@@ -128,6 +138,11 @@ jobs:
           password: ${{ secrets.CERTUM_PWD }}
           path: |
             nested
+
+      - name: Check that the executables are signed
+        shell: bash
+        run: |
+          python3 tests/check-signed.py nested/*/*.exe
 
       - name: Upload signed folder executables
         uses: actions/upload-artifact@v7
